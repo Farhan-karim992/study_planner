@@ -1,0 +1,20 @@
+<!-- templates/home.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Study Planner - Home</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome to Study Planner</h1>
+    {% if user.is_authenticated %}
+      <p>Hello, {{ user.username }} — <a href="{% url 'accounts:logout' %}">Logout</a>
+</p>
+    {% else %}
+      <p><a href="{% url 'accounts:signup' %}">Sign up</a></p>
+    {% endif %}
+  </div>
+</body>
+</html>

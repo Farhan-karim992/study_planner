@@ -1,0 +1,37 @@
+/* static/styles.css */
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+  margin:0;
+}
+.card {
+  background:white;
+  padding:24px;
+  border-radius:8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  width:320px;
+  text-align:left;
+}
+h2 { margin-top:0; }
+input[type="text"], input[type="password"], input[type="email"] {
+  width:100%;
+  padding:8px;
+  margin-bottom:10px;
+  border:1px solid #ddd;
+  border-radius:4px;
+  box-sizing:border-box;
+}
+button {
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:6px;
+  background:#2b6cb0;
+  color:white;
+  font-size:16px;
+}
+a { color:#2b6cb0; text-decoration:none; }

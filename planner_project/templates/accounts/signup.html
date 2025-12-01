@@ -1,0 +1,36 @@
+<!-- templates/accounts/signup.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Sign Up - Study Planner</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="card">
+    <h2>Create account</h2>
+    <form method="post" id="signupForm">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Sign up</button>
+    </form>
+    <p>Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
+  </div>
+
+  <script>
+    // Tiny client-side check: ensure password fields are not empty
+    const form = document.getElementById('signupForm');
+    form.addEventListener('submit', function(e){
+      const pw1 = document.querySelector('input[name="password1"]').value;
+      const pw2 = document.querySelector('input[name="password2"]').value;
+      if (!pw1 || !pw2) {
+        e.preventDefault();
+        alert('Please enter passwords in both fields.');
+      } else if (pw1 !== pw2) {
+        e.preventDefault();
+        alert('Passwords do not match.');
+      }
+    });
+  </script>
+</body>
+</html>
